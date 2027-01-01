@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPORTS HUB</title>
+<style>
+:root{--bg:#080d19;--panel:#121b2d;--panel2:#19253a;--muted:#9eabc0;--lime:#c6ff3d;--cyan:#48d9ff;--white:#f5f8ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#1c3150 0,transparent 32%),var(--bg);color:var(--white);font-family:Arial,"Noto Sans KR",sans-serif;min-height:100vh}
+header{padding:22px 18px 14px;max-width:980px;margin:auto;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:21px;font-weight:900;letter-spacing:1.4px}.logo span{color:var(--lime)}.tag{font-size:11px;color:var(--muted);letter-spacing:2px}
+main{max-width:980px;margin:auto;padding:8px 18px 40px}
+.hero{background:linear-gradient(115deg,#1b2b43,#263b55 55%,#253b28);border:1px solid #354861;border-radius:22px;padding:24px;position:relative;overflow:hidden}
+.hero:after{content:"⚽";position:absolute;right:22px;bottom:-25px;font-size:130px;opacity:.13;transform:rotate(-18deg)}
+.eyebrow{color:var(--lime);font-size:11px;font-weight:bold;letter-spacing:2px}.hero h1{font-size:clamp(27px,6vw,42px);margin:9px 0}.hero p{color:#c4d0e1;max-width:520px;line-height:1.55;font-size:14px;margin:0 0 18px}
+.pill{display:inline-block;background:var(--lime);color:#101827;font-weight:900;border-radius:20px;padding:9px 15px;font-size:12px}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:27px 2px 13px}.section-title h2{font-size:17px;margin:0}.section-title small{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid #26364e;border-radius:17px;padding:17px;min-height:125px;cursor:pointer;transition:.15s}
+.card:active{transform:scale(.98)}.card .emoji{font-size:27px}.card h3{margin:11px 0 4px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:12px}
+.card.wide{grid-column:span 2;min-height:100px;display:flex;align-items:center;gap:16px}.card.wide h3{margin:0 0 5px}
+.content{margin-top:24px;background:var(--panel);border:1px solid #26364e;border-radius:18px;padding:18px}
+.content h2{margin:0 0 8px;font-size:19px}.content p{color:var(--muted);font-size:13px;line-height:1.6}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+button{border:0;border-radius:11px;background:var(--lime);color:#111827;font-weight:800;padding:11px 14px;font-size:13px;cursor:pointer}
+button.secondary{background:#263750;color:var(--white);border:1px solid #3a4e6a}
+input,select{background:#0d1626;color:var(--white);border:1px solid #3a4e6a;border-radius:10px;padding:11px;font-size:14px;max-width:100%}
+.game{padding:13px 10px;border-bottom:1px solid #29364a}.game:last-child{border:0}.game-top{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:11px;margin-bottom:8px}.game-score{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px}.game-score strong{font-size:16px;white-space:nowrap}.game-score .winner{color:var(--lime)}.badge{font-size:10px;background:#263750;border-radius:20px;padding:4px 7px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.item{padding:12px 0;border-bottom:1px solid #29364a;display:flex;justify-content:space-between;gap:10px;font-size:13px}.item:last-child{border:0}.muted{color:var(--muted)}
+.quiz-question{font-size:18px;font-weight:bold;line-height:1.5;margin:16px 0}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:8px}.choices button{background:#263750;color:white;text-align:left}.choices button.correct{background:#315b32}.choices button.wrong{background:#71333c}
+footer{text-align:center;color:#6f7e95;font-size:11px;padding:25px 10px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,1fr)}.card.wide{grid-column:span 1;display:block}.card.wide h3{margin:11px 0 4px}}
+</style>
+</head>
+<body>
+<header><div class="logo">SPORTS <span>HUB</span></div><div class="tag">PLAY · WATCH · RECORD</div></header>
+<main>
+<section class="hero">
+ <div class="eyebrow">YOUR SPORTS DASHBOARD</div>
+ <h1>스포츠를 더 재밌게!</h1>
+ <p>축구와 야구부터 대회 정보, 나만의 기록, 미니 퀴즈까지. 나만의 스포츠 허브를 시작해 봐.</p>
+ <span class="pill">LET'S PLAY ⚡</span>
+</section>
+<div class="section-title"><h2>SPORTS MENU</h2><small>원하는 메뉴를 선택해</small></div>
+<section class="grid">
+ <div class="card" onclick="show('football')"><div class="emoji">⚽</div><h3>축구</h3><p>대한민국 국가대표 · 선수 메모</p></div>
+ <div class="card" onclick="show('baseball')"><div class="emoji">⚾</div><h3>야구</h3><p>KBO · 두산 베어스</p></div>
+ <div class="card" onclick="show('tournaments')"><div class="emoji">🏆</div><h3>대회</h3><p>월드컵 · 아시안컵 · WBC</p></div>
+ <div class="card" onclick="show('records')"><div class="emoji">📊</div><h3>나의 기록</h3><p>직접 기록하고 저장하기</p></div>
+ <div class="card wide" onclick="show('quiz')"><div class="emoji">🎮</div><div><h3>스포츠 미니게임</h3><p>축구·야구 상식 퀴즈에 도전!</p></div></div>
+</section>
+<section id="detail" class="content">
+ <h2>👋 환영해!</h2><p>위 메뉴를 눌러 스포츠 허브를 이용해 봐. 기록은 이 기기의 브라우저에 저장돼.</p>
+ <div class="actions"><button onclick="show('quiz')">퀴즈 시작하기</button><button class="secondary" onclick="show('records')">기록 남기기</button></div>
+</section>
+</main>
+<footer>SPORTS HUB · 개인용 데모 앱<br>실시간 경기 정보는 아직 연결되지 않았어요.</footer>
+<script>
+const box=document.getElementById('detail');
+function show(page){
+ const pages={
+ football:`<h2>⚽ 축구 HUB</h2><p>대한민국 국가대표팀 경기 일정과 결과는 공식 발표를 기준으로 확인할 수 있어.</p><div class="item"><b>관심 팀</b><span>대한민국 🇰🇷</span></div><div class="item"><b>관심 선수</b><span>이강인 · 손흥민 · 김민재</span></div><p class="muted">현재 이 파일에는 축구 실시간 점수 API가 연결되어 있지 않아. 정확한 국대 일정과 결과는 아래 공식 사이트에서 확인해 줘.</p><div class="actions"><a href="https://www.kfa.or.kr/" target="_blank" rel="noopener" style="color:#c6ff3d;padding:10px">대한축구협회 ↗</a><a href="https://www.fifa.com/" target="_blank" rel="noopener" style="color:#c6ff3d;padding:10px">FIFA ↗</a><button onclick="saveNote('축구','대한민국 국가대표팀')">국대 관심 기록 저장</button></div>`,
+ baseball:`<h2>⚾ KBO 경기 정보</h2><p>KBO 2026 시즌 일정과 결과를 외부 공개 데이터에서 불러와 보여줘. 데이터는 매일 갱신되는 자료라 실시간 중계와는 차이가 있을 수 있어.</p><div class="actions"><button onclick="loadKbo('all')">전체 경기</button><button class="secondary" onclick="loadKbo('doosan')">두산 경기만</button><button class="secondary" onclick="loadKbo('refresh')">새로고침 ↻</button></div><div id="kboStatus" class="muted" style="margin-top:12px">경기 데이터를 불러오는 중...</div><div id="kboGames"></div><p class="muted">자료: 공개 KBO 경기 데이터 저장소 · 업데이트 주기: 하루 여러 차례 예정</p><div class="actions"><button class="secondary" onclick="saveNote('야구','두산 베어스')">두산 관심 기록 저장</button><a href="https://www.koreabaseball.com/Schedule/Schedule.aspx" target="_blank" rel="noopener" style="color:#c6ff3d;font-size:13px;padding:10px">KBO 공식 일정 ↗</a></div>`,
+ tournaments:`<h2>🏆 대회 HUB</h2><p>관심 있는 국제 대회를 모아 보는 공간이야.</p><div class="item"><b>⚽ FIFA 월드컵</b><span>축구 국가대표</span></div><div class="item"><b>⚽ AFC 아시안컵</b><span>아시아 국가대표</span></div><div class="item"><b>⚾ 월드 베이스볼 클래식</b><span>야구 국가대표</span></div><p class="muted">대회 일정·참가국·결과는 대회별 공식 발표 기준으로 업데이트해 줘.</p>`,
+ records:`<h2>📊 나의 스포츠 기록</h2><p>직접 본 경기나 기억하고 싶은 내용을 적어 저장해 봐.</p><div class="row"><input id="kind" placeholder="종목 (예: 축구)" style="width:110px"><input id="note" placeholder="기록할 내용" style="flex:1;min-width:150px"></div><button onclick="addRecord()">기록 저장</button><div id="recordList"></div>`,
+ quiz:`<h2>🎮 스포츠 미니게임</h2><p>가볍게 풀어보는 스포츠 상식 퀴즈!</p><div id="quizArea"></div><div class="actions"><button onclick="startQuiz()">퀴즈 시작 / 다시하기</button></div>`
+ };
+ box.innerHTML=pages[page]||pages.football;
+ if(page==='records')renderRecords();
+ if(page==='quiz')startQuiz();
+ box.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function getRecords(){try{return JSON.parse(localStorage.getItem('sportsHubRecords')||'[]')}catch(e){return []}}
+function addRecord(){let k=document.getElementById('kind').value.trim(),n=document.getElementById('note').value.trim();if(!k||!n){alert('종목과 내용을 모두 입력해 줘!');return}let a=getRecords();a.unshift({k,n});localStorage.setItem('sportsHubRecords',JSON.stringify(a));document.getElementById('kind').value='';document.getElementById('note').value='';renderRecords()}
+function saveNote(k,n){let a=getRecords();a.unshift({k,n});localStorage.setItem('sportsHubRecords',JSON.stringify(a));alert('내 기록에 저장했어!');}
+function renderRecords(){let el=document.getElementById('recordList');if(!el)return;let a=getRecords();el.innerHTML=a.length?a.map((r,i)=>`<div class="item"><span><b>${escapeHtml(r.k)}</b> · ${escapeHtml(r.n)}</span><button class="secondary" onclick="deleteRecord(${i})">삭제</button></div>`).join(''):'<p class="muted">아직 기록이 없어. 첫 기록을 남겨 봐!</p>'}
+function deleteRecord(i){let a=getRecords();a.splice(i,1);localStorage.setItem('sportsHubRecords',JSON.stringify(a));renderRecords()}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+const qs=[
+ {q:'대한민국 축구 국가대표팀의 별명으로 널리 쓰이는 것은?',a:['태극전사','푸른 사자','붉은 악마 군단','하얀 독수리'],c:0},
+ {q:'야구에서 한 타자가 한 번에 1루, 2루, 3루를 돌아 홈까지 들어오면?',a:['볼넷','홈런','도루','희생플라이'],c:1},
+ {q:'축구 경기에서 한 팀이 정규시간에 기본적으로 내보내는 선수는?',a:['9명','10명','11명','12명'],c:2},
+ {q:'KBO 리그에서 두산 베어스의 연고지는?',a:['서울','부산','대구','광주'],c:0},
+ {q:'축구에서 골키퍼가 손으로 공을 다룰 수 있는 기본적인 구역은?',a:['센터 서클','페널티 구역','코너 구역','하프라인'],c:1}
+];let qi=0,score=0,answered=false;
+function startQuiz(){qi=0;score=0;drawQ()}
+function drawQ(){let el=document.getElementById('quizArea');if(!el)return;if(qi>=qs.length){el.innerHTML=`<div class="quiz-question">퀴즈 완료! 🎉</div><p>총 ${qs.length}문제 중 <b>${score}개</b> 맞혔어.</p>`;return}answered=false;let q=qs[qi];el.innerHTML=`<div class="muted">QUESTION ${qi+1} / ${qs.length} · 현재 점수 ${score}</div><div class="quiz-question">${q.q}</div><div class="choices">${q.a.map((v,i)=>`<button onclick="answer(${i},this)">${i+1}. ${v}</button>`).join('')}</div><p id="feedback" class="muted"></p><div class="actions"><button class="secondary" onclick="nextQ()">다음 문제 →</button></div>`}
+function answer(i,btn){if(answered)return;answered=true;let q=qs[qi],buttons=document.querySelectorAll('.choices button');buttons.forEach((b,j)=>{if(j===q.c)b.classList.add('correct')});if(i===q.c){score++;document.getElementById('feedback').textContent='정답이야! 🎉'}else{btn.classList.add('wrong');document.getElementById('feedback').textContent='아쉽다! 정답은 '+q.a[q.c]+'야.'}}
+function nextQ(){if(!answered){document.getElementById('feedback').textContent='먼저 답을 골라 줘!';return}qi++;drawQ()}
+
+const KBO_DATA_URL='https://raw.githubusercontent.com/dentearl/kbo-data/main/data/kbo/2026.json';
+let kboCache=null;
+const teamKo={'Doosan Bears':'두산','KIA Tigers':'KIA','SSG Landers':'SSG','KT Wiz':'KT','LG Twins':'LG','NC Dinos':'NC','Lotte Giants':'롯데','Samsung Lions':'삼성','Kiwoom Heroes':'키움','Hanwha Eagles':'한화'};
+async function loadKbo(mode='all'){
+ const status=document.getElementById('kboStatus'),list=document.getElementById('kboGames');
+ if(!status||!list)return;
+ status.textContent='2026 KBO 경기 데이터를 불러오는 중...';
+ list.innerHTML='';
+ try{
+  if(!kboCache||mode==='refresh'){
+   const res=await fetch(KBO_DATA_URL,{cache:'no-store'});
+   if(!res.ok)throw new Error('데이터 서버 응답 오류');
+   kboCache=await res.json();
+  }
+  const games=(Array.isArray(kboCache)?kboCache:[]).slice().sort((a,b)=>new Date(b.gameDate)-new Date(a.gameDate));
+  const selected=mode==='doosan'?games.filter(g=>g.teams?.home?.team?.name==='Doosan Bears'||g.teams?.away?.team?.name==='Doosan Bears'):games;
+  const shown=selected.slice(0,12);
+  status.textContent=`데이터 연결 성공 · ${selected.length}경기 중 최근 ${shown.length}경기 표시`;
+  if(!shown.length){list.innerHTML='<p class="muted">표시할 경기가 없어.</p>';return;}
+  list.innerHTML=shown.map(g=>{
+   const away=g.teams?.away||{},home=g.teams?.home||{};
+   const an=teamKo[away.team?.name]||away.team?.name||'원정';
+   const hn=teamKo[home.team?.name]||home.team?.name||'홈';
+   const d=(g.officialDate||'').replaceAll('-','.');
+   const state=g.status?.detailedState||'일정';
+   const score=(away.score!=null&&home.score!=null)?`${away.score} : ${home.score}`:'경기 전';
+   const aw=away.isWinner?'winner':'',hw=home.isWinner?'winner':'';
+   return `<div class="game"><div class="game-top"><span>${d} · ${g.time||''}</span><span class="badge">${state==='Final'?'종료':state}</span></div><div class="game-score"><span class="${aw}">${an}</span><strong>${score}</strong><span class="${hw}">${hn}</span></div></div>`;
+  }).join('');
+ }catch(e){
+  status.textContent='데이터를 가져오지 못했어. 인터넷 연결을 확인하거나 KBO 공식 일정을 이용해 줘.';
+  list.innerHTML='<p class="muted">공개 데이터 서버 접속이 차단될 수 있어.</p>';
+ }
+}
+
+</script>
+</body></html>
