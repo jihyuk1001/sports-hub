@@ -1,1 +1,1 @@
-
+{ "name": "SPORTS HUB", "short_name": "SPORTS HUB", "description": "나만의 축구와 야구 스포츠 앱", "start_url": "./", "scope": "./", "display": "standalone", "orientation": "portrait", "background_color": "#07111b", "theme_color": "#07111b" }
